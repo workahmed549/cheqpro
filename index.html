@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChequePro | Cheque Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>ChequePro</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <button class="nav-item active" data-section="dashboard">
+            <span>▦</span> Dashboard
+        </button>
+
+        <button class="nav-item" data-section="create">
+            <span>＋</span> Print Cheque
+        </button>
+
+        <button class="nav-item" data-section="history">
+            <span>◷</span> Cheque History
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>ChequePro User</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Welcome to your cheque management workspace.</p>
+            </div>
+            <div class="top-date" id="today"></div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-tag">CHEQUE MANAGEMENT</span>
+                    <h2>Manage your cheques<br>with precision.</h2>
+                    <p>Print, organize and track your cheque records.</p>
+                    <button class="primary-btn" id="dashboard-print">
+                        + Create New Cheque
+                    </button>
+                </div>
+                <div class="welcome-icon">▤</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">▤</div>
+                    <p>Total Cheques</p>
+                    <h2 id="total-count">0</h2>
+                    <small>All-time records</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">◷</div>
+                    <p>Last 5 Years</p>
+                    <h2 id="five-year-count">0</h2>
+                    <small>Recent records</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">₨</div>
+                    <p>Total Amount</p>
+                    <h2 id="total-amount">₨ 0</h2>
+                    <small>Recorded amount</small>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Recent Cheques</h3>
+                        <p>Your latest cheque print records</p>
+                    </div>
+                    <button class="text-btn" id="view-history">
+                        View All →
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PAYEE NAME</th>
+                                <th>CHEQUE DATE</th>
+                                <th>AMOUNT</th>
+                                <th>PRINT DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Create Cheque -->
+        <section id="create" class="section">
+
+            <div class="content-card form-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Create New Cheque</h3>
+                        <p>Enter cheque details below.</p>
+                    </div>
+                    <span class="status-badge">NEW CHEQUE</span>
+                </div>
+
+                <form id="cheque-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label for="payee">Payee Name</label>
+                            <input
+                                type="text"
+                                id="payee"
+                                placeholder="Enter beneficiary name"
+                                maxlength="70"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cheque-date">Cheque Date</label>
+                            <input
+                                type="date"
+                                id="cheque-date"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Amount in Numbers (PKR)</label>
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="e.g. 25000"
+                                min="0.01"
+                                max="999999999999.99"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="amount-words">Amount in Words</label>
+                            <textarea
+                                id="amount-words"
+                                rows="3"
+                                placeholder="Amount in words will appear here..."
+                                required
+                            ></textarea>
+                            <small class="hint">
+                                Automatically generated. You can edit it.
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-btn">
+                            Clear Form
+                        </button>
+                        <button type="button" id="print-btn" class="primary-btn">
+                            ▣ Print Cheque
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="info-note">
+                <strong>Printing Tip:</strong>
+                Printer alignment depends on your physical cheque size.
+                Always test on plain paper first.
+            </div>
+
+        </section>
+
+        <!-- History -->
+        <section id="history" class="section">
+
+            <div class="content-card">
+
+                <div class="card-heading history-heading">
+                    <div>
+                        <h3>Cheque History</h3>
+                        <p>Records from the last five years</p>
+                    </div>
+                    <input
+                        type="search"
+                        id="search-history"
+                        placeholder="Search payee..."
+                        class="search-input"
+                    >
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PAYEE NAME</th>
+                                <th>CHEQUE DATE</th>
+                                <th>AMOUNT</th>
+                                <th>PRINT DATE</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div>▤</div>
+                    <h3>No Records Found</h3>
+                    <p>Your cheque history will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Print Layout -->
+<div id="print-area">
+
+    <div class="cheque-paper">
+
+        <div class="print-date">
+            <span id="print-date"></span>
+        </div>
+
+        <div class="print-payee">
+            <span id="print-payee"></span>
+        </div>
+
+        <div class="print-words">
+            <span id="print-words"></span>
+        </div>
+
+        <div class="print-amount">
+            <span id="print-amount"></span>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
